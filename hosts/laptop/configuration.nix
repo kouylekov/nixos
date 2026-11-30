@@ -16,7 +16,11 @@
   services.power-profiles-daemon.enable = true;
 
   # Eduroam — run `geteduroam` once to configure via UiO's portal
-  environment.systemPackages = [ pkgs.geteduroam pkgs.emacs ];
+  environment.systemPackages = [
+    pkgs.geteduroam
+    pkgs.geteduroam-cli
+    pkgs.emacs
+  ];
 
   # Podman
   virtualisation.podman = {

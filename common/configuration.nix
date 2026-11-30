@@ -53,7 +53,7 @@
   services.gnome.gcr-ssh-agent.enable = false;
   services.printing.enable = true;
   services.udisks2.enable = true;
-  services.flatpak.enable = true;
+  services.flatpak.enable = false;
   services.fwupd.enable = true;
   # `fwupdmgr refresh` runs as the unprivileged fwupd-refresh user and asks
   # polkit for authorization, but upstream's unit has no ordering on polkit.
