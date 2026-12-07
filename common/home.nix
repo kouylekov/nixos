@@ -25,6 +25,11 @@
       source = link "opencode/opencode.json";
       force = true;
     };
+    # TUI transcript settings (verbosity/grouping), kept live-editable.
+    "opencode/cli.json" = {
+      source = link "opencode/cli.json";
+      force = true;
+    };
   };
 
   # Classic cursor theme
