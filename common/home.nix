@@ -279,7 +279,10 @@
       diffview-nvim
 
       # UI
-      nightfox-nvim
+      # nightfox's Vim-only compatibility shim (lua/nightfox/lib/vim/init.lua)
+      # clobbers vim.log and breaks Neovim 0.13's require check. It is only
+      # loaded under Vim, never Neovim, so skip the check for that module.
+      (nightfox-nvim.overrideAttrs { nvimSkipModules = [ "nightfox.lib.vim.init" ]; })
       lualine-nvim
       nvim-web-devicons
       nvim-colorizer-lua
