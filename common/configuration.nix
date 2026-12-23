@@ -226,7 +226,7 @@
     # Niri has no built-in XWayland; it spawns this on demand for X11 apps
     # (Steam, Discord, Zoom, Horizon, matterhorn's xclip, ...).
     xwayland-satellite
-    claude-code
+    mistral-vibe
     discord
     # Mumble's native PipeWire backend spins in its SCHED_RR data-loop thread,
     # blowing the 200ms RLIMIT_RTTIME rtkit grants it, so the kernel SIGKILLs
