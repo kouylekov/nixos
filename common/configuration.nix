@@ -21,6 +21,22 @@
           runHook postInstall
         '';
       };
+
+      # Cargo 1.100 (this nixpkgs pin ships rustc/cargo 1.100.1) places
+      # gpclient's test binary in the build-script OUT_DIR
+      # (target/.../release/build/gpclient/<hash>/out/) instead of
+      # target/.../release/deps/, so the upstream test
+      # dashboard::tests::actual_panic_hook_restores_terminal_with_panic_abort
+      # finds no libnix-*.rlib next to the binary and panics with
+      # "compiled nix rlib", failing the whole check phase (cargo 1.99.1 put
+      # the binary in deps/ and the test passed). Skip only that test — same
+      # mechanism as the package's own Darwin checkFlags — until nixpkgs or
+      # upstream fixes it; drop this override once they do.
+      gpclient = prev.gpclient.overrideAttrs (old: {
+        checkFlags = (old.checkFlags or []) ++ [
+          "--skip=dashboard::tests::actual_panic_hook_restores_terminal_with_panic_abort"
+        ];
+      });
     })
   ];
 
