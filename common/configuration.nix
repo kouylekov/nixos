@@ -53,6 +53,20 @@
   services.gnome.gcr-ssh-agent.enable = false;
   services.printing.enable = true;
   services.udisks2.enable = true;
+  # GVfs backends for Thunar's network locations (smb://, sftp://, ftp://,
+  # dav(s)://, nfs://, mtp://, gphoto2://, ...). nixpkgs builds all backends
+  # into the single gnome.gvfs package — this is the equivalent of Debian's
+  # gvfs-backends/gvfs-smb/gvfs-fuse splits. The module also wires up the
+  # D-Bus services, systemd user units, udisks2, FUSE and GIO_EXTRA_MODULES.
+  services.gvfs.enable = true;
+  # mDNS/DNS-SD daemon so GVfs (and thus Thunar's Network sidebar) can
+  # auto-discover hosts advertising shares via _smb._tcp & co. instead of
+  # typing smb:// addresses by hand. Browsing only: the module defaults to
+  # disable-publishing = true, so this host does not announce itself.
+  # Firewall for UDP 5353 is opened by the module default (openFirewall).
+  # If you also want to reach hosts as `name.local`, opt in with
+  # services.avahi.nssmdns4 = true; (adds mDNS to NSS host resolution).
+  services.avahi.enable = true;
   services.flatpak.enable = false;
   services.fwupd.enable = true;
   # `fwupdmgr refresh` runs as the unprivileged fwupd-refresh user and asks
